@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emeğin Yürüyüşü · Türkiye'de İşçi ve Emekçi Eylemleri 1990–2026</title>
+<meta name="description" content="1990'dan 2026'ya Türkiye'de büyük grevler, iş bırakmalar ve direnişler: 3D, kaydırmayla ilerleyen bir sunum. Sunanlar: Deniz Seçen ve Elif Özbozkurt.">
+<meta name="theme-color" content="#06080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080f'/%3E%3Ccircle cx='32' cy='30' r='12' fill='%23ffb547'/%3E%3Crect x='14' y='46' width='36' height='5' rx='2.5' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-title">EMEĞİN YÜRÜYÜŞÜ</div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-text">3D dünya hazırlanıyor…</div>
+  </div>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<header id="hud">
+  <a class="brand" href="#adim-0" data-goto="0"><span class="brand-dot"></span>EMEĞİN YÜRÜYÜŞÜ <em>1990 → 2026</em></a>
+  <div class="hud-right">
+    <span id="counter">01 / 35</span>
+    <button id="btn-help" title="Kısayollar (H)" aria-label="Kısayollar">?</button>
+    <button id="btn-full" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+  </div>
+</header>
+
+<nav id="timeline" aria-label="Zaman çizelgesi">
+  <div class="tl-track"><div class="tl-fill"></div></div>
+  <ol class="tl-ticks"></ol>
+</nav>
+
+<div id="hint">Kaydır <span>veya</span> <kbd>→</kbd> <kbd>Boşluk</kbd></div>
+
+<div id="help" hidden>
+  <div class="help-box">
+    <h3>Sunum kısayolları</h3>
+    <ul>
+      <li><kbd>→</kbd> <kbd>↓</kbd> <kbd>Boşluk</kbd> <kbd>PgDn</kbd> Sonraki adım</li>
+      <li><kbd>←</kbd> <kbd>↑</kbd> <kbd>PgUp</kbd> Önceki adım</li>
+      <li><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> İlgili olaya atla (0 = 10. olay)</li>
+      <li><kbd>Home</kbd> / <kbd>End</kbd> Başa / sona git</li>
+      <li><kbd>F</kbd> Tam ekran · <kbd>H</kbd> Bu pencere</li>
+    </ul>
+    <button class="help-close">Kapat</button>
+  </div>
+</div>
+
+<main id="cards">
+
+<!-- ================= GİRİŞ ================= -->
+<section class="card card-hero" data-shot="hero" data-side="center" data-era="a">
+  <p class="eyebrow">Türkiye'de İşçi ve Emekçi Eylemleri</p>
+  <h1>Emeğin<br>Yürüyüşü</h1>
+  <p class="hero-sub">1990 → 2026 · Madenden fabrikaya, depodan okula: 36 yılda grevler, iş bırakmalar ve direnişler</p>
+  <p class="hero-by">Sunanlar: <strong>Deniz Seçen</strong> · <strong>Elif Özbozkurt</strong></p>
+</section>
+
+<section class="card card-map" data-shot="map" data-side="left" data-era="a">
+  <p class="eyebrow">Yol Haritası</p>
+  <h2>10 durak, 36 yıl</h2>
+  <ol class="map-list">
+    <li data-goto-ch="1"><b>1990</b> Zonguldak Büyük Madenci Grevi</li>
+    <li data-goto-ch="2"><b>1991</b> 1991 Genel Eylemi</li>
+    <li data-goto-ch="3"><b>1994–95</b> Kamu Sektörü Grevleri</li>
+    <li data-goto-ch="4"><b>1995</b> Memur Eylemleri</li>
+    <li data-goto-ch="5"><b>2009–10</b> Tekel Direnişi</li>
+    <li data-goto-ch="6"><b>2015</b> Metal Fırtınası</li>
+    <li data-goto-ch="7"><b>2017–18</b> MESS Grup TİS Süreci</li>
+    <li data-goto-ch="8"><b>2022</b> Kurye ve Depo İşçileri</li>
+    <li data-goto-ch="9"><b>2025–26</b> MESS TİS ve Metal Direnişleri</li>
+    <li data-goto-ch="10"><b>2026</b> Eğitim Çalışanları İş Bırakma</li>
+  </ol>
+  <div class="era-legend">
+    <span class="era-a">1990'lar · Kamu &amp; sendikal haklar</span>
+    <span class="era-b">2009–2018 · Güvencesizleşme &amp; metal</span>
+    <span class="era-c">2022–2026 · Yeni çalışma &amp; yaşam hakkı</span>
+  </div>
+</section>
+
+<!-- ================= 1 · 1990 ZONGULDAK ================= -->
+<section class="card" data-shot="1a" data-side="left" data-era="a" data-ch="1" data-year="1990">
+  <p class="eyebrow"><span class="ch">01</span> 1990 · Zonguldak</p>
+  <h2>Zonguldak Büyük Madenci Grevi</h2>
+  <p class="date">30 Kasım 1990 – Ocak 1991</p>
+  <div class="stats">
+    <div><b class="num" data-to="48000">48.000</b><small>maden işçisi · TTK ve MTA</small></div>
+    <div><b class="num" data-to="100000">100.000</b><small>kişilik Ankara yürüyüşü</small></div>
+  </div>
+  <p>Genel Maden-İş Sendikası öncülüğünde, Türkiye Taşkömürü Kurumu (TTK) ve MTA'da çalışan yaklaşık 48.000 maden işçisi greve çıktı.</p>
+  <figure><img src="assets/img/zonguldak-madenci-aniti.jpg" alt="Zonguldak'taki Madenci Anıtı" loading="lazy"><figcaption>Zonguldak Madenci Anıtı · Foto: Wiki leylek, CC BY 4.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="1b" data-side="right" data-era="a" data-ch="1" data-year="1990">
+  <p class="eyebrow"><span class="ch">01</span> 1990 · Zonguldak</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>1989 Bahar Eylemleri'nin yarattığı toplumsal hareketlilik sürerken hükümetin <strong>enflasyonun çok altında kalan zam teklifleri</strong>, ağır ve tehlikeli yeraltı çalışma koşulları ve TTK'nın "zarar ettiği" gerekçesiyle kapatılması/özelleştirilmesi tartışmaları krizi tetikledi.</p>
+  <h3>Eylem Süreci</h3>
+  <p>30 Kasım 1990'da başlayan grev kısa sürede tüm Zonguldak halkının sahiplendiği bir direnişe dönüştü. Madenciler eşleri ve çocuklarıyla birlikte <strong>4 Ocak 1991'de "Büyük Ankara Yürüyüşü"nü</strong> başlattı. Yaklaşık 100 bin kişilik kortej 8 Ocak'ta Bolu Mengen'de güvenlik güçlerinin barikatlarıyla durduruldu; görüşme sözü verilmesi üzerine yürüyüş sonlandırıldı.</p>
+</section>
+
+<section class="card" data-shot="1c" data-side="left" data-era="a" data-ch="1" data-year="1990">
+  <p class="eyebrow"><span class="ch">01</span> 1990 · Zonguldak</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Körfez Savaşı gerekçe gösterilerek grev 25 Ocak 1991'de 60 gün ertelense de hükümet geri adım attı: <strong>ilk tekliflerin çok üzerinde ücret artışları</strong> sağlandı, maden ocaklarının kapatılması o dönem için engellendi. 12 Eylül 1980 darbesinden sonra sendikal özgüvenin ve toplumsal dayanışmanın yeniden kazanıldığı dönüm noktası olarak tarihe geçti.</p>
+  <blockquote class="vurgu">48.000 madenci + aileleriyle 100.000 kişilik yürüyüş: 1980 sonrası işçi hareketinin yeniden doğuşu.</blockquote>
+  <figure class="small"><img src="assets/img/madenci-baretli-lamba.jpg" alt="Kafa lambalı madenci bareti" loading="lazy"><figcaption>Madenci bareti (temsili) · Foto: Mikepascoe, CC BY-SA 4.0</figcaption></figure>
+</section>
+
+<!-- ================= 2 · 1991 GENEL EYLEM ================= -->
+<section class="card" data-shot="2a" data-side="left" data-era="a" data-ch="2" data-year="1991">
+  <p class="eyebrow"><span class="ch">02</span> 1991 · Türkiye geneli</p>
+  <h2>1991 Genel Eylemi</h2>
+  <p class="date">3 Ocak 1991 · TÜRK-İŞ çağrısıyla</p>
+  <div class="stats">
+    <div><b class="num" data-to="1000000" data-suffix="+">1.000.000+</b><small>işçi aynı gün işe gitmedi</small></div>
+    <div><b>1.</b><small>12 Eylül sonrası ilk genel iş bırakma</small></div>
+  </div>
+  <p>TÜRK-İŞ'in çağrısıyla Türkiye genelinde 1 milyonu aşkın işçi, 3 Ocak 1991 günü bir günlük genel iş bırakma, yani "işe gitmeme" eylemi yaptı.</p>
+</section>
+
+<section class="card" data-shot="2b" data-side="right" data-era="a" data-ch="2" data-year="1991">
+  <p class="eyebrow"><span class="ch">02</span> 1991 · Türkiye geneli</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>Zonguldak madenci grevine <strong>somut dayanışma</strong> göstermek, yüksek enflasyon karşısında eriyen ücretlere tepki koymak, hızlanan özelleştirme politikalarını ve 12 Eylül sonrası çıkarılan antidemokratik çalışma/sendika yasalarını (<strong>2821 ve 2822 sayılı yasalar</strong>) protesto etmek.</p>
+  <h3>Eylem Süreci</h3>
+  <p>İşçiler 3 Ocak 1991 günü ülke genelinde "işe gitmeme" eylemi gerçekleştirdi. Eylem, hemen ertesi gün başlayacak Zonguldak Büyük Ankara Yürüyüşü'ne güçlü bir toplumsal meşruiyet ve moral desteği sağladı.</p>
+</section>
+
+<section class="card" data-shot="2c" data-side="left" data-era="a" data-ch="2" data-year="1991">
+  <p class="eyebrow"><span class="ch">02</span> 1991 · Türkiye geneli</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>12 Eylül 1980 darbesinden sonra gerçekleştirilen <strong>ilk genel iş bırakma</strong> (genel grev niteliğindeki) eylemidir. İşçi sınıfının yalnızca tekil işyerlerinde değil, ulusal ölçekte ortak tepki verebileceğini kanıtladı.</p>
+  <blockquote class="vurgu">1 milyondan fazla katılımcıyla 1980 darbesi sonrası ilk ulusal genel iş bırakma eylemi.</blockquote>
+</section>
+
+<!-- ================= 3 · 1994–95 KAMU GREVLERİ ================= -->
+<section class="card" data-shot="3a" data-side="left" data-era="a" data-ch="3" data-year="1994">
+  <p class="eyebrow"><span class="ch">03</span> 1994–1995 · KİT'ler</p>
+  <h2>Kamu Sektörü Grevleri</h2>
+  <p class="date">1994 krizi sonrası · zirve: 1995 sonbaharı</p>
+  <div class="stats">
+    <div><b class="num" data-to="350000">350.000</b><small>kamu işçisi (TÜRK-İŞ'e bağlı, 300–350 bin)</small></div>
+    <div><b>%0</b><small>hükümetin masaya getirdiği zam</small></div>
+  </div>
+  <p>Demiryolları, şeker fabrikaları, karayolları, limanlar, enerji ve çimento gibi KİT'lerde çalışan yaklaşık 300.000 – 350.000 kamu işçisi.</p>
+</section>
+
+<section class="card" data-shot="3b" data-side="right" data-era="a" data-ch="3" data-year="1994">
+  <p class="eyebrow"><span class="ch">03</span> 1994–1995 · KİT'ler</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p><strong>5 Nisan 1994 Ekonomik Kararları</strong> ile gelen ağır devalüasyon, %100'ü aşan enflasyon, özelleştirme hamleleri ve hükümetin 1995 kamu toplu iş sözleşmelerinde masaya <strong>"sıfır zam"</strong> (ardından çok düşük sembolik oranlar) dayatmasıyla oturması.</p>
+  <h3>Eylem Süreci</h3>
+  <p>20 Eylül 1995'ten itibaren ülke genelinde çok sayıda kamu işyerinde eşzamanlı grevler başladı; demiryolu ulaşımı ve pek çok kamu üretimi durma noktasına geldi. Kitlesel mitinglerle hükümet üzerindeki baskı artırıldı.</p>
+</section>
+
+<section class="card" data-shot="3c" data-side="left" data-era="a" data-ch="3" data-year="1994">
+  <p class="eyebrow"><span class="ch">03</span> 1994–1995 · KİT'ler</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Hükümetin "sıfır zam" politikası delindi. Siyasi dengelerin ve erken seçim atmosferinin de etkisiyle hükümet geri adım atmak zorunda kaldı ve <strong>ücretlerde kayda değer artışlar</strong> elde edildi.</p>
+  <blockquote class="vurgu">5 Nisan Kararları sonrası 350 bin kamu işçisinin direnişiyle "sıfır zam" dayatması kırıldı.</blockquote>
+</section>
+
+<!-- ================= 4 · 1995 MEMUR ================= -->
+<section class="card" data-shot="4a" data-side="left" data-era="a" data-ch="4" data-year="1995">
+  <p class="eyebrow"><span class="ch">04</span> 1995 · Ankara, Kızılay</p>
+  <h2>Memur Eylemleri</h2>
+  <p class="date">17–18 Haziran 1995 · KÇSP öncülüğünde</p>
+  <div class="stats">
+    <div><b class="num" data-to="100000" data-suffix="+">100.000+</b><small>kamu çalışanı</small></div>
+    <div><b>2 gün</b><small>Kızılay'da oturma eylemi</small></div>
+  </div>
+  <p>Kamu Çalışanları Sendikaları Platformu (aynı yılın sonunda KESK'e dönüşecek yapı) öncülüğünde 100.000'i aşkın kamu çalışanı Ankara'ya geldi.</p>
+  <figure><img src="assets/img/kizilay-meydani.jpg" alt="Ankara Kızılay Meydanı" loading="lazy"><figcaption>Kızılay Meydanı, Ankara (2003) · Foto: Dosseman, CC BY-SA 4.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="4b" data-side="right" data-era="a" data-ch="4" data-year="1995">
+  <p class="eyebrow"><span class="ch">04</span> 1995 · Ankara, Kızılay</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>1994 krizi sonrası hızla eriyen memur maaşları ve Türkiye'de kamu çalışanlarının <strong>yasal sendika, toplu sözleşme ve grev hakkından</strong> yoksun bırakılması.</p>
+  <h3>Eylem Süreci</h3>
+  <p>Türkiye'nin dört bir yanından Ankara'ya gelen on binlerce memur, <strong>Kızılay Meydanı'nda iki gün boyunca</strong> oturma eylemi ve iş bırakma gerçekleştirdi. Eylem, kamu emekçileri hareketinin sokaktaki en güçlü gövde gösterisi oldu.</p>
+</section>
+
+<section class="card" data-shot="4c" data-side="left" data-era="a" data-ch="4" data-year="1995">
+  <p class="eyebrow"><span class="ch">04</span> 1995 · Ankara, Kızılay</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Eylemlerin yarattığı baskı sonucunda <strong>23 Temmuz 1995'te Anayasa'nın 53. maddesi</strong> değiştirildi; memurlara sendika kurma (ve toplu görüşme) hakkı anayasal güvenceye kavuştu. Ancak temel taleplerden biri olan grev hakkı tanınmadı.</p>
+  <ul class="checks">
+    <li class="ok">Sendika kurma hakkı</li>
+    <li class="ok">Toplu görüşme hakkı</li>
+    <li class="no">Grev hakkı</li>
+  </ul>
+  <blockquote class="vurgu">100.000 kamu çalışanının Kızılay direnişi Anayasa'nın 53. maddesini değiştirdi.</blockquote>
+</section>
+
+<!-- ================= 5 · 2009 TEKEL ================= -->
+<section class="card" data-shot="5a" data-side="left" data-era="b" data-ch="5" data-year="2009">
+  <p class="eyebrow"><span class="ch">05</span> 2009–2010 · Ankara</p>
+  <h2>Tekel Direnişi</h2>
+  <p class="date">15 Aralık 2009 – 2 Mart 2010 · Tek Gıda-İş öncülüğünde</p>
+  <div class="stats">
+    <div><b class="num" data-to="78">78</b><small>gün, kışın ortasında</small></div>
+    <div><b class="num" data-to="12000">12.000</b><small>Tekel işçisi</small></div>
+  </div>
+  <figure><img src="assets/img/tekel-4c-pankart.jpg" alt="4C'ye hayır diyen Tekel işçilerinin pankartı" loading="lazy"><figcaption>"4C'ye hayır" · Foto: sontilki (Flickr), CC BY-NC 2.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="5b" data-side="right" data-era="b" data-ch="5" data-year="2009">
+  <p class="eyebrow"><span class="ch">05</span> 2009–2010 · Ankara</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>Tekel'in özelleştirilmesi ve yaprak tütün işletmelerinin kapatılmasıyla işsiz kalan işçilerin özlük haklarını ve iş güvencelerini kaybederek düşük ücretli, yılda yalnızca 10 ay çalışılan, kıdem tazminatsız ve güvencesiz <strong>4/C statüsüne</strong> geçirilmek istenmesi.</p>
+  <h3>Eylem Süreci</h3>
+  <p>Adana, Malatya, Diyarbakır, Samsun, Tokat, Batman gibi pek çok ilden gelen işçiler, kış şartlarında Sakarya Caddesi ve Türk-İş Genel Merkezi önünde <strong>çadır kenti</strong> kurarak 78 gün direndi. 4 Şubat 2010'da sendika konfederasyonları 1 günlük destek eylemi yaptı.</p>
+  <figure class="small"><img src="assets/img/tekel-dayanisma-mitingi.jpg" alt="Tekel işçileriyle dayanışma mitingi" loading="lazy"><figcaption>Tekel işçileriyle dayanışma · Foto: Sontilki, CC BY 3.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="5c" data-side="left" data-era="b" data-ch="5" data-year="2009">
+  <p class="eyebrow"><span class="ch">05</span> 2009–2010 · Ankara</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Kadro talebi karşılanmasa da direniş ve hukuki süreçler sonucunda 4/C'de çalışma süresi <strong>10 aydan 11 ay 28 güne</strong> çıkarıldı; ücret ve izin haklarında iyileştirmeler yapıldı. Türkiye'de güvencesiz çalıştırmaya karşı verilen en sembolik direniş olarak hafızalara kazındı.</p>
+  <blockquote class="vurgu">78 günlük Ankara çadır direnişi: güvencesiz 4/C statüsüne karşı toplumsal dayanışmanın sembolü.</blockquote>
+  <figure class="small"><img src="assets/img/tekel-eylem-siluet.jpg" alt="Tekel direnişinden bir kare" loading="lazy"><figcaption>Tekel direnişi, Ankara · Foto: sontilki (Flickr), CC BY-NC 2.0</figcaption></figure>
+</section>
+
+<!-- ================= 6 · 2015 METAL FIRTINASI ================= -->
+<section class="card" data-shot="6a" data-side="left" data-era="b" data-ch="6" data-year="2015">
+  <p class="eyebrow"><span class="ch">06</span> 2015 · Bursa → Kocaeli → Ankara</p>
+  <h2>Metal Fırtınası</h2>
+  <p class="date">14 Mayıs 2015'te başladı</p>
+  <div class="stats">
+    <div><b class="num" data-to="20000">20.000</b><small>metal işçisi (15–20 bin)</small></div>
+    <div><b>Tabandan</b><small>sendika çağrısı olmadan</small></div>
+  </div>
+  <p>Bursa'da Oyak Renault, Tofaş, Coşkunöz ve Mako'da başlayıp Kocaeli'ye (Ford Otosan) ve Ankara'ya (Türk Traktör) yayıldı.</p>
+  <figure><img src="assets/img/temsili-montaj-hatti.jpg" alt="Otomotiv montaj hattı" loading="lazy"><figcaption>Otomotiv montaj hattı (temsili) · Foto: Tupungato, CC BY 3.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="6b" data-side="right" data-era="b" data-ch="6" data-year="2015">
+  <p class="eyebrow"><span class="ch">06</span> 2015 · Bursa → Kocaeli → Ankara</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>MESS ile Türk Metal arasında imzalanan 3 yıllık düşük zamlı sözleşmeye karşılık <strong>Bosch'ta çok daha yüksek oranlı bir sözleşme</strong> imzalanması işçilerde büyük tepki yarattı. İşçiler yalnızca ücret artışı değil, sendika içi demokrasi ve kendi temsilcilerini seçme hakkı talep etti.</p>
+  <h3>Eylem Süreci</h3>
+  <p>İşçiler sendika çağrısı olmaksızın tabandan örgütlenerek fabrikalarda üretimi durdurdu ve <strong>kendi işçi komitelerini</strong> kurdu. Otomotiv üretiminin ve ihracatının kalbi günlerce durdu.</p>
+</section>
+
+<section class="card" data-shot="6c" data-side="left" data-era="b" data-ch="6" data-year="2015">
+  <p class="eyebrow"><span class="ch">06</span> 2015 · Bursa → Kocaeli → Ankara</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Mevcut sendikadan <strong>binlerce işçi topluca istifa etti</strong>. İşverenler üretimin yeniden başlaması için ek zam ve ikramiye iyileştirmeleri yapmak zorunda kaldı. İşçilerin kendi inisiyatifiyle başlattığı en etkili taban hareketlerinden biri oldu.</p>
+  <blockquote class="vurgu">Sendika bürokrasisine ve düşük zamma karşı tabandan doğan 20.000 işçilik otomotiv direnişi.</blockquote>
+</section>
+
+<!-- ================= 7 · 2017–18 MESS ================= -->
+<section class="card" data-shot="7a" data-side="left" data-era="b" data-ch="7" data-year="2017">
+  <p class="eyebrow"><span class="ch">07</span> 2017–2018 · Metal işkolu</p>
+  <h2>MESS Grup TİS Süreci</h2>
+  <p class="date">2017 sonu – Ocak 2018 · Türk Metal, Birleşik Metal-İş, Çelik-İş</p>
+  <div class="stats">
+    <div><b class="num" data-to="130000">130.000</b><small>metal işçisi</small></div>
+    <div><b class="num" data-to="179">179</b><small>MESS'e bağlı işyeri</small></div>
+  </div>
+  <h3>Arka Plan</h3>
+  <p>MESS'in enflasyonun çok altında kalan <strong>%3,2'lik ilk zam teklifi</strong>, 3 yıllık sözleşme ısrarı, sosyal haklarda geriye gidiş ve esnek çalışma dayatmaları.</p>
+</section>
+
+<section class="card" data-shot="7b" data-side="right" data-era="b" data-ch="7" data-year="2017">
+  <p class="eyebrow"><span class="ch">07</span> 2017–2018 · Metal işkolu</p>
+  <h3>Eylem Süreci</h3>
+  <p>Uyuşmazlık üzerine sendikalar 2 Şubat 2018 için grev kararı aldı. Ancak Bakanlar Kurulu 26 Ocak 2018'de grevi <strong>"milli güvenliği bozucu nitelikte"</strong> olduğu gerekçesiyle 60 gün erteledi (fiili grev yasağı). Buna rağmen fabrikalarda eylemler ve kararlı duruş sürdü.</p>
+  <div class="bars">
+    <div class="bar"><i style="--h:13%"></i><b>%3,2</b><small>MESS'in ilk teklifi</small></div>
+    <div class="bar win"><i style="--h:100%"></i><b>%24–25</b><small>ulaşılan ortalama artış</small></div>
+  </div>
+</section>
+
+<section class="card" data-shot="7c" data-side="left" data-era="b" data-ch="7" data-year="2017">
+  <p class="eyebrow"><span class="ch">07</span> 2017–2018 · Metal işkolu</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Grev yasağına karşın tabandaki yüksek tepki MESS'e geri adım attırdı. 3 yıllık sözleşme ve esneklik dayatmaları geri çekildi; <strong>2 yıllık sözleşme ve ortalama %24–25 civarında ücret artışı</strong> ile uzlaşma sağlandı.</p>
+  <blockquote class="vurgu">%3,2 teklif ve 60 günlük grev yasağına rağmen %24–25 zam ve 2 yıllık sözleşme kazanımı.</blockquote>
+</section>
+
+<!-- ================= 8 · 2022 KURYE ================= -->
+<section class="card" data-shot="8a" data-side="left" data-era="c" data-ch="8" data-year="2022">
+  <p class="eyebrow"><span class="ch">08</span> 2022 · E-ticaret &amp; lojistik</p>
+  <h2>Kurye ve Depo İşçileri Eylemleri</h2>
+  <p class="date">Ocak – Şubat 2022</p>
+  <p>Trendyol Express, Yemeksepeti, Migros (Esenyurt deposu), HepsiJet, Yurtiçi Kargo ve Aras Kargo gibi dev e-ticaret ve lojistik ağlarına yayılan <strong>ülke çapında eylem dalgası</strong>.</p>
+  <div class="stats">
+    <div><b>~%11</b><small>açıklanan zam teklifleri</small></div>
+    <div><b>%38–40</b><small>eylemler sonrası ek zamlar</small></div>
+  </div>
+</section>
+
+<section class="card" data-shot="8b" data-side="right" data-era="c" data-ch="8" data-year="2022">
+  <p class="eyebrow"><span class="ch">08</span> 2022 · E-ticaret &amp; lojistik</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>Hızla yükselen enflasyon ve akaryakıt maliyetlerine karşı düşük zam oranları, ağır çalışma saatleri, iş güvenliği eksikliği ve <strong>"esnaf kurye" modeliyle</strong> işçilerin kendi şirketlerini kurmaya zorlanarak sigorta, kıdem tazminatı ve sendika haklarından mahrum bırakılması.</p>
+  <h3>Eylem Süreci</h3>
+  <p>Motokuryeler <strong>kontak kapatıp konvoylar</strong> düzenledi, depo işçileri sevkiyatları durdurdu. Sosyal medyada hızla yayılan görüntüler ve tüketici boykot çağrıları şirketler üzerinde büyük baskı kurdu.</p>
+</section>
+
+<section class="card" data-shot="8c" data-side="left" data-era="c" data-ch="8" data-year="2022">
+  <p class="eyebrow"><span class="ch">08</span> 2022 · E-ticaret &amp; lojistik</p>
+  <h3>Sonuç ve Tarihsel Önemi</h3>
+  <p>Trendyol Express başta olmak üzere birçok platform geri adım atarak <strong>%38–40'lara varan ek zamlar</strong> açıkladı; Migros depo işçileri işe iade ve iyileştirme kazandı. "Dijital platform işçiliği" ve esnaf kurye modelinin sorunları ilk kez Türkiye kamuoyunun merkezine yerleşti.</p>
+  <blockquote class="vurgu">E-ticaret çağının yeni emek hareketi: kontak kapatan kuryeler ve depo işçileriyle "dijital platform işçiliği" gündeme oturdu.</blockquote>
+</section>
+
+<!-- ================= 9 · 2025–26 MESS ================= -->
+<section class="card" data-shot="9a" data-side="left" data-era="c" data-ch="9" data-year="2025">
+  <p class="eyebrow"><span class="ch">09</span> 2025–2026 · Metal işkolu</p>
+  <h2>MESS Grup TİS Süreci ve Metal Direnişleri</h2>
+  <p class="date">1 Eylül 2025 – 31 Ağustos 2027 dönemi · süreç Ocak 2026'da sonuçlandı</p>
+  <div class="stats">
+    <div><b class="num" data-to="150000" data-suffix="+">150.000+</b><small>metal işçisi · Türk Metal, Birleşik Metal-İş, Özçelik-İş</small></div>
+  </div>
+  <p>Yan sanayi ve etkilenen kesimlerle birlikte çok daha geniş bir kitleyi kapsayan dönem.</p>
+  <figure><img src="assets/img/temsili-celik-kivilcim.jpg" alt="Çelik kesimi sırasında saçılan kıvılcımlar" loading="lazy" class="tall"><figcaption>Metal işçisi (temsili) · Foto: Carlos Ebert, CC BY 2.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="9b" data-side="right" data-era="c" data-ch="9" data-year="2025">
+  <p class="eyebrow"><span class="ch">09</span> 2025–2026 · Metal işkolu</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>Yüksek enflasyon karşısında ücretlerin alım gücünün ciddi biçimde erimesi, MESS'in başlangıçta <strong>düşük zam tekliflerinde ısrar etmesi</strong> ve esnek çalışma/3 yıllık sözleşme talepleri. Süreç boyunca çeşitli metal fabrikalarında fiili grev ve iş bırakma direnişleri de yaşandı.</p>
+  <h3>Eylem Süreci</h3>
+  <p>Fabrikalarda gerçekleştirilen <strong>yaygın eylemler, yürüyüşler ve grev kararlılığı</strong> sonucunda MESS geri adım atmak zorunda kaldı.</p>
+</section>
+
+<section class="card" data-shot="9c" data-side="left" data-era="c" data-ch="9" data-year="2025">
+  <p class="eyebrow"><span class="ch">09</span> 2025–2026 · Metal işkolu</p>
+  <h3>Sonuç · 22 Ocak 2026 anlaşması</h3>
+  <ol class="steps">
+    <li><b>1. altı ay</b> Çıplak ücrette ort. <strong>%28,10</strong> (sosyal haklarla <strong>%31,15</strong>)</li>
+    <li><b>2. altı ay</b> %13 (enflasyon aşarsa enflasyon oranında)</li>
+    <li><b>3. altı ay</b> Enflasyon + 1,5 puan</li>
+    <li><b>4. altı ay</b> Enflasyon oranında</li>
+  </ol>
+  <p>Sosyal haklarda <strong>%50</strong> (Kurban Bayramı yardımında %75) artış; 1 Mart 2026 itibarıyla ortalama metal işçisi maaşı yaklaşık <strong>79.500 TL</strong>.</p>
+  <blockquote class="vurgu">MESS geri adım attı: ilk 6 ayda %31,15'e varan artış ve enflasyon koruması.</blockquote>
+</section>
+
+<!-- ================= 10 · 2026 EĞİTİM ================= -->
+<section class="card" data-shot="10a" data-side="left" data-era="c" data-ch="10" data-year="2026">
+  <p class="eyebrow"><span class="ch">10</span> 2026 · Türkiye geneli</p>
+  <h2>Eğitim Çalışanları İş Bırakma Eylemleri</h2>
+  <p class="date">15–17 Nisan 2026 · 1 ila 3 gün süren eylemler</p>
+  <p>Eğitim-Sen, Eğitim-İş, Eğitim-Bir-Sen, Türk Eğitim-Sen, Hürriyetçi Eğitim-Sen, Eğitim Gücü-Sen, Anadolu Eğitim-Sen gibi <strong>farklı çizgilerdeki büyük sendikaların</strong> çağrısıyla ülke genelinde on binlerce öğretmen ve eğitim emekçisi.</p>
+  <figure><img src="assets/img/temsili-bos-sinif.jpg" alt="Boş bir sınıf" loading="lazy"><figcaption>Boş sınıf (temsili) · Foto: ishmael n. daro, CC BY 2.0</figcaption></figure>
+</section>
+
+<section class="card" data-shot="10b" data-side="right" data-era="c" data-ch="10" data-year="2026">
+  <p class="eyebrow"><span class="ch">10</span> 2026 · Türkiye geneli</p>
+  <h3>Arka Plan ve Temel Nedenler</h3>
+  <p>Okullarda öğretmenlere ve öğrencilere yönelik giderek tırmanan şiddet; özellikle <strong>14–15 Nisan 2026'da Şanlıurfa (Siverek) ve Kahramanmaraş'ta</strong> yaşanan, öğretmen ve öğrencilerin hayatını kaybettiği ölümcül okul saldırıları.</p>
+  <h3>Eylem Süreci</h3>
+  <p>Sendikalar peş peşe 1, 2 ve 3 günlük iş bırakma kararları aldı; Ankara'da Milli Eğitim Bakanlığı önünde ve tüm illerde kitlesel yürüyüşler, basın açıklamaları ve <strong>"yaşam nöbetleri"</strong> düzenlendi. Veliler de eylemlere destek verdi.</p>
+</section>
+
+<section class="card" data-shot="10c" data-side="left" data-era="c" data-ch="10" data-year="2026">
+  <p class="eyebrow"><span class="ch">10</span> 2026 · Türkiye geneli</p>
+  <h3>Talepler ve Tarihsel Önemi</h3>
+  <ul class="checks">
+    <li>"Güvenli okul" hakkı</li>
+    <li>Her okula kadrolu güvenlik görevlisi ve revir/sağlık personeli</li>
+    <li>Giriş-çıkış denetimlerinin artırılması</li>
+    <li>Eğitimde şiddete karşı caydırıcı yasal önlemler</li>
+  </ul>
+  <p>Siyasi ve sendikal olarak farklı kamplarda yer alan eğitim sendikalarının <strong>can güvenliği ve meslek onuru</strong> etrafında birleştiği nadir ortak eylemlerden biri.</p>
+  <blockquote class="vurgu">"Güvenli okul haktır": siyasi ve sendikal ayrılıkları aşan, can güvenliği eksenli tarihi ortak iş bırakma.</blockquote>
+</section>
+
+<!-- ================= KAPANIŞ ================= -->
+<section class="card card-era" data-shot="era" data-side="center" data-era="c">
+  <p class="eyebrow">Özet Çıkarım · 1990 → 2026 Dönüşümü</p>
+  <h2>Üç dönem, tek yürüyüş</h2>
+  <div class="eras">
+    <article class="era-a">
+      <span>1990'lar</span>
+      <h4>Kamu &amp; Sendikal Haklar</h4>
+      <p>Özelleştirme karşıtlığı; KİT'ler, madenler ve memurların sendikal hak arayışı ön plandaydı.</p>
+    </article>
+    <article class="era-b">
+      <span>2009–2018</span>
+      <h4>Güvencesizleşme &amp; Sanayi/Metal</h4>
+      <p>4/C gibi güvencesiz istihdama karşı direnişler, sendika içi demokrasi talepleri ve metal işkolundaki büyük TİS mücadeleleri belirleyici oldu.</p>
+    </article>
+    <article class="era-c">
+      <span>2022–2026</span>
+      <h4>Yeni Çalışma Biçimleri &amp; Yaşam Hakkı</h4>
+      <p>Dijital platform/esnaf kurye işçiliği sahneye çıkarken yüksek enflasyonla mücadele ve kamu hizmetlerinde can güvenliği temel eksenlere dönüştü.</p>
+    </article>
+  </div>
+</section>
+
+<section class="card card-end" data-shot="end" data-side="center" data-era="c">
+  <p class="eyebrow">Sunanlar</p>
+  <div class="presenters">
+    <h2 class="presenter">Deniz Seçen</h2>
+    <h2 class="presenter">Elif Özbozkurt</h2>
+  </div>
+  <p class="thanks">Dinlediğiniz için teşekkürler.</p>
+</section>
+
+<section class="card card-ref" data-shot="ref" data-side="left" data-era="c">
+  <p class="eyebrow">Kaynakça</p>
+  <h2>Kaynaklar</h2>
+  <div class="ref-scroll">
+    <h4>1. Akademik Çalışmalar ve Dergiler</h4>
+    <ul>
+      <li>Güler, M. (2019). Zonguldak Havzasında İşçi Hareketleri ve 1990-1991 Büyük Madenci Grevi. <em>Çalışma ve Toplum Dergisi</em>, Sayı: 60. (DergiPark)</li>
+      <li>Bayır, E. Zonguldak Büyük Madenci Yürüyüşü. <em>Devrimci Marksizm Dergisi</em>.</li>
+      <li>Karanfil, İ. &amp; Efe, E. (2025). Türkiye'de Esnaf Kurye Modeli ve Direniş: Trendyol'a Bağlı Kuryelerin İş Bırakma Eylemleri. <em>Emek Araştırma Dergisi</em>, Cilt: 16, Sayı: 27. (DergiPark)</li>
+      <li>Selçuk Üniversitesi Hukuk Fakültesi Dergisi (2023). Kendi Hesabına Çalışan (Esnaf) Kuryelerin Hukuki Statüleri ve Sosyal Güvenlik Hakları. (DergiPark)</li>
+      <li>Çalışma ve Toplum Dergisi (2026). Çalışma Hakkının Aşınması ve Çalışma Özgürlüğü Söylemi: Platform Ekonomisi ve Esnaf Kurye Modeli. (DergiPark)</li>
+      <li>Çelik, A. (2010). <em>Vesayetten Siyasete Türkiye'de Sendikacılık (1946–1967 ve Sonrası)</em>. İletişim Yayınları.</li>
+      <li>Koç, Y. (2010). <em>Türkiye İşçi Sınıfı Tarihi</em>. Epos Yayınları.</li>
+    </ul>
+    <h4>2. Sendika Resmi Kaynakları ve Duyuruları</h4>
+    <ul>
+      <li>Birleşik Metal-İş Sendikası (2026). MESS Grup TİS Sürecinde Yeni Eylem Kararlarımız Açıklandı (12 Ocak 2026) ve 2025–2027 Dönemi Grup Toplu İş Sözleşmesi Arşivi.</li>
+      <li>Eğitim-İş (2026). Eğitimde Şiddete Karşı 3 Gün İş Bırakıyoruz! (15 Nisan 2026).</li>
+      <li>Türk Eğitim-Sen (2026). 16–17 Nisan 2026 İş Bırakma Eylemi Basın Açıklaması (15 Nisan 2026).</li>
+      <li>Eğitim Gücü-Sen (2026). Eğitimde Şiddete Karşı Türkiye Genelinde 2 Günlük İş Bırakma Eylem Kararı (14 Nisan 2026).</li>
+      <li>TÜRK-İŞ, KESK, DİSK ve Tek Gıda-İş resmi arşivleri (1991 Genel Eylemi, 1995 Memur Eylemleri, 2009–2010 Tekel Direnişi, 2015 Metal Fırtınası ve 2017–2018 MESS TİS süreçleri).</li>
+    </ul>
+    <h4>3. Basın Arşivleri ve Haber Kaynakları</h4>
+    <ul>
+      <li>Bianet. Zonguldak Madenci Grevi ve Yürüyüşünden Tekel Direnişine (Arşiv Yazısı).</li>
+      <li>Evrensel (19 Aralık 2025). Metal İşkolunda TİS Krizi: Eylemler Fabrikalara Yayıldı.</li>
+      <li>Cumhuriyet (8 Ocak 2026). Metal İşçileri Uyardı: 43 Fabrikada Bir Saatlik İş Bırakma.</li>
+      <li>BirGün (15 Ocak 2026). Metal İşçileri MESS'e Karşı İş Bıraktı.</li>
+      <li>Bianet (16 Nisan 2026). Okul Saldırıları | Eğitim Sendikaları Cuma Günü de İş Bırakacak.</li>
+      <li>Evrensel (Nisan 2026). Okullardaki Şiddete İsyan Eden Eğitim Emekçileri İş Bıraktı.</li>
+    </ul>
+    <h4>Görsel Kaynakları</h4>
+    <ul class="credits">
+      <li>Zonguldak Madenci Anıtı: Wiki leylek, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Miner%27s_Monument_in_Zonguldak_28.07.2025_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+      <li>Madenci bareti: Mikepascoe, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Coal_miner_hard_hat_with_headlamp..jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+      <li>Kızılay Meydanı (2003): Dosseman, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Ankara_K%C4%B1z%C4%B1lay_Square_in_2003_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+      <li>"4C'ye hayır" pankartı: sontilki, CC BY-NC 2.0 · <a href="https://www.flickr.com/photos/47220625@N06/4530669003" target="_blank" rel="noopener">Flickr</a></li>
+      <li>Tekel işçileriyle dayanışma: Sontilki, CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Tekel_isci_eylemi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+      <li>Tekel direnişi: sontilki, CC BY-NC 2.0 · <a href="https://www.flickr.com/photos/47220625@N06/4380399294" target="_blank" rel="noopener">Flickr</a></li>
+      <li>Montaj hattı (temsili): Marek Ślusarczyk (Tupungato), CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:001_Car_factory_assembly_line_-_Opel_factory_in_Gliwice,_Poland.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+      <li>Çelik kesimi (temsili): Carlos Ebert, CC BY 2.0 · <a href="https://www.flickr.com/photos/42042512@N00/8007829294" target="_blank" rel="noopener">Flickr</a></li>
+      <li>Boş sınıf (temsili): ishmael n. daro, CC BY 2.0 · <a href="https://www.flickr.com/photos/93280928@N02/8480668550" target="_blank" rel="noopener">Flickr</a></li>
+      <li>3D sahneler three.js ile kod üzerinden üretilmiştir; sembolik canlandırmadır.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<div id="scroller" aria-hidden="true"></div>
+
+<noscript><p class="noscript">Bu sunum JavaScript ve WebGL gerektirir.</p></noscript>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

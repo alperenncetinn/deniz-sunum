@@ -1,0 +1,15 @@
+{
+  "name": "emegin-yuruyusu-sunum",
+  "private": true,
+  "version": "1.0.0",
+  "description": "3D scroll-driven sunum: Türkiye'de işçi ve emekçi eylemleri 1990–2026",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=assets/js/app.js",
+    "watch": "esbuild src/main.js --bundle --format=iife --target=es2020 --sourcemap --outfile=assets/js/app.js --watch",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}
